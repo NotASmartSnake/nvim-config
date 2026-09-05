@@ -14,8 +14,12 @@ require("mini.pick").setup()
 require("mini.surround").setup()
 require("oil").setup()
 
+local mac_open_cmd = "open -na Firefox --args --new-window %s --class typst-preview"
+local linux_open_cmd = "firefox --new-window %s --class typst-preview"
+local typst_open_cmd = (vim.uv.os_uname().sysname == "Darwin") and mac_open_cmd or linux_open_cmd
+
 require("typst-preview").setup({
-    open_cmd = "open -na Firefox --args --new-window %s --class typst-preview"
+    open_cmd = typst_open_cmd
 })
 
 require "mini.diff".setup({
